@@ -1,0 +1,12 @@
+SCHOLARBRIDGE v2 — QUICK START
+
+1) Make sure Node.js 20+ is installed.
+2) Open this folder (scholarbridge-fullstack) in a terminal.
+3) Ensure .env exists (copy .env.example to .env and set two random 32+ char secrets).
+4) Run:
+     npm install
+     npm start
+5) Open http://localhost:3000 in your browser.
+6) Click "Check my eligibility", enter your details, and create an account to save your profile permanently!
+
+Note: Do not open index.html directly from Finder — always start server.js first.

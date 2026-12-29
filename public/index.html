@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d263d">
+  <title>ScholarBridge — Scholarship Discovery &amp; Eligibility Guide</title>
+  <meta name="description" content="Find scholarships across India, check your eligibility with clear reasons, learn how to apply step by step, and save your student profile.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top utility strip -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span class="topbar-left"><span class="pulse-dot" aria-hidden="true"></span> Student scholarship portal · India</span>
+      <span class="topbar-right">Official links verified in guide · <a href="#privacy">Privacy &amp; safety</a></span>
+    </div>
+  </div>
+
+  <!-- Sticky glassy navigation header -->
+  <header class="header" id="siteHeader">
+    <div class="bar">
+      <a class="brand pop-click" href="#home" aria-label="ScholarBridge home">
+        <span class="mark" aria-hidden="true">S</span>
+        <span class="brand-text">ScholarBridge</span>
+      </a>
+
+      <button class="menu pop-click" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+
+      <nav class="nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active" data-i="home">Home</a>
+        <a href="#checker" class="nav-link" data-i="checker">Eligibility</a>
+        <a href="#explore" class="nav-link" data-i="explore">Scholarships</a>
+        <a href="#profile" class="nav-link" data-i="profile">My Profile</a>
+        <a href="#guidance" class="nav-link" data-i="guidance">Guidance</a>
+      </nav>
+
+      <div class="header-actions">
+        <select id="language" class="lang glow-hover" aria-label="Choose language">
+          <option value="en">English</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+          <option value="ml">മലയാളം</option>
+          <option value="mr">मराठी</option>
+          <option value="bn">বাংলা</option>
+          <option value="gu">ગુજરાતી</option>
+          <option value="pa">ਪੰਜਾਬੀ</option>
+          <option value="or">ଓଡ଼ିଆ</option>
+          <option value="ur">اردو</option>
+        </select>
+        <button class="btn btn-outline btn-sm glow-hover pop-click" id="authButton" type="button">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <div class="eyebrow"><span class="eyebrow-spark" aria-hidden="true"></span> Smart Scholarship Eligibility &amp; Guide</div>
+          <h1 data-i="hero">Find support for your next step.</h1>
+          <p class="hero-lead" data-i="intro">Enter your profile once to see exactly how many scholarships you qualify for, why you are eligible or not eligible, and how to apply on each official portal.</p>
+
+          <form class="search glow-focus" id="heroSearch">
+            <input id="heroQuery" type="text" placeholder="Search by scholarship, provider, or state..." aria-label="Search scholarships">
+            <button class="btn btn-primary glow-btn pop-click" type="submit" data-i="search">Search scholarships</button>
+          </form>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-gold glow-btn pop-click" href="#checker">Check my eligibility →</a>
+            <a class="btn btn-ghost-light pop-click" href="#profile">Create &amp; save profile</a>
+          </div>
+        </div>
+
+        <div class="hero-side reveal">
+          <div class="hero-card glow-card">
+            <div class="hero-card-top">
+              <span class="mini-badge">Live Guide</span>
+              <span class="mini-status"><span class="pulse-dot" aria-hidden="true"></span> 51 Schemes</span>
+            </div>
+            <h3>Everything in one clear place</h3>
+            <div class="hero-stats">
+              <div class="hstat">
+                <strong id="statTotal">51</strong>
+                <span>Scholarships listed</span>
+              </div>
+              <div class="hstat">
+                <strong id="statEligible">—</strong>
+                <span>Your eligible count</span>
+              </div>
+              <div class="hstat">
+                <strong>12</strong>
+                <span>Languages supported</span>
+              </div>
+            </div>
+            <ul class="hero-points">
+              <li><span class="check-dot">✓</span> Exact <strong>Eligible / Not Eligible / Error</strong> status</li>
+              <li><span class="check-dot">✓</span> Clear <strong>Why</strong> breakdown for every rule</li>
+              <li><span class="check-dot">✓</span> Step-by-step <strong>How to Apply</strong> + official links</li>
+              <li><span class="check-dot">✓</span> Auto-saves age, caste, income &amp; marks once entered</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="notice">
+      Scholarship rules, amounts, and deadlines can change each cycle. Always confirm final details on the official scheme portal linked on each card before applying.
+    </div>
+
+    <!-- Quick category tiles -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="smallcap">A clearer starting point</div>
+            <h2>Browse by scholarship category</h2>
+            <p>Jump straight into the type of support that fits your studies.</p>
+          </div>
+        </div>
+        <div class="grid4 reveal">
+          <button class="tile category glow-card pop-click" type="button" data-cat="Central">
+            <span class="tile-icon" aria-hidden="true">🏛</span>
+            <b>Central schemes</b>
+            <span>National programmes &amp; ministry awards</span>
+            <span class="tile-arrow">Explore →</span>
+          </button>
+          <button class="tile category glow-card pop-click" type="button" data-cat="State">
+            <span class="tile-icon" aria-hidden="true">🗺</span>
+            <b>State schemes</b>
+            <span>Karnataka, Maharashtra &amp; Tamil Nadu</span>
+            <span class="tile-arrow">Explore →</span>
+          </button>
+          <button class="tile category glow-card pop-click" type="button" data-cat="Merit">
+            <span class="tile-icon" aria-hidden="true">🎓</span>
+            <b>Study &amp; merit</b>
+            <span>Undergraduate &amp; academic excellence</span>
+            <span class="tile-arrow">Explore →</span>
+          </button>
+          <button class="tile category glow-card pop-click" type="button" data-cat="Private">
+            <span class="tile-icon" aria-hidden="true">🤝</span>
+            <b>Private &amp; CSR</b>
+            <span>Foundations &amp; corporate scholarships</span>
+            <span class="tile-arrow">Explore →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eligibility Checker Section -->
+    <section id="checker" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="smallcap">Instant eligibility engine</div>
+            <h2>Check your eligible scholarships</h2>
+            <p>Enter your details once. We evaluate all 51 scholarships, save your profile automatically when signed in, and explain why you qualify or don’t.</p>
+          </div>
+          <div class="saved-indicator" id="profileSyncBadge" aria-live="polite">Guest mode · sign in to save permanently</div>
+        </div>
+
+        <div class="checker-grid">
+          <!-- Eligibility Form -->
+          <form class="panel panel-elevated glow-card reveal" id="eligibilityForm" novalidate>
+            <div class="panel-header">
+              <h3>Your student details</h3>
+              <span class="panel-tag">All * fields required</span>
+            </div>
+            <p class="panel-sub">Your age, caste/category, annual income, and marks are saved to your profile once you check eligibility while signed in.</p>
+
+            <div class="formgrid">
+              <label class="field-group">
+                <span>State / Domicile *</span>
+                <select name="state" id="eligState" required>
+                  <option value="">Select state</option>
+                  <option>Karnataka</option>
+                  <option>Maharashtra</option>
+                  <option>Tamil Nadu</option>
+                  <option>Andhra Pradesh</option>
+                  <option>Kerala</option>
+                  <option>Telangana</option>
+                  <option>Gujarat</option>
+                  <option>Rajasthan</option>
+                  <option>Uttar Pradesh</option>
+                  <option>Madhya Pradesh</option>
+                  <option>West Bengal</option>
+                  <option>Delhi</option>
+                  <option>Punjab</option>
+                  <option>Bihar</option>
+                  <option>Odisha</option>
+                  <option>Assam / North East</option>
+                  <option>Other</option>
+                </select>
+                <small class="field-err" data-err="state"></small>
+              </label>
+
+              <label class="field-group">
+                <span>District (optional)</span>
+                <input type="text" name="district" id="eligDistrict" placeholder="e.g. Bengaluru, Pune">
+              </label>
+
+              <label class="field-group">
+                <span>Study level *</span>
+                <select name="level" id="eligLevel" required>
+                  <option value="">Select level</option>
+                  <option>School</option>
+                  <option>Undergraduate</option>
+                  <option>Postgraduate</option>
+                  <option>Research</option>
+                </select>
+                <small class="field-err" data-err="level"></small>
+              </label>
+
+              <label class="field-group">
+                <span>Category / Caste *</span>
+                <select name="category" id="eligCategory" required>
+                  <option value="">Select category</option>
+                  <option>SC</option>
+                  <option>ST</option>
+                  <option>OBC</option>
+                  <option>Minority</option>
+                  <option>General / EWS</option>
+                </select>
+                <small class="field-err" data-err="category"></small>
+              </label>
+
+              <label class="field-group">
+                <span>Age (years) *</span>
+                <input type="number" name="age" id="eligAge" min="5" max="80" step="1" placeholder="e.g. 19" required>
+                <small class="field-err" data-err="age"></small>
+              </label>
+
+              <label class="field-group">
+                <span>Annual family income (₹) *</span>
+                <input type="number" name="income" id="eligIncome" min="0" step="1000" placeholder="e.g. 180000" required>
+                <small class="field-err" data-err="income"></small>
+              </label>
+
+              <label class="field-group">
+                <span>Latest marks / percentage (%) *</span>
+                <input type="number" name="marks" id="eligMarks" min="0" max="100" step="0.1" placeholder="e.g. 82.5" required>
+                <small class="field-err" data-err="marks"></small>
+              </label>
+
+              <label class="field-group">
+                <span>Gender</span>
+                <select name="gender" id="eligGender">
+                  <option value="Other">Prefer not to say / Other</option>
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                </select>
+                <small class="field-err" data-err="gender"></small>
+              </label>
+
+              <label class="field-group">
+                <span>Course / stream (optional)</span>
+                <input type="text" name="course" id="eligCourse" placeholder="e.g. B.E. CSE, B.Sc, Arts">
+              </label>
+
+              <label class="field-group">
+                <span>Benchmark disability (40%+)?</span>
+                <select name="disability" id="eligDisability">
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary btn-lg glow-btn pop-click" id="checkEligBtn" type="submit">
+                <span class="btn-label">Check Eligibility &amp; Save Profile</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+              </button>
+              <button class="btn btn-outline pop-click" id="clearEligBtn" type="button">Reset form</button>
+            </div>
+          </form>
+
+          <!-- Eligibility Summary Panel -->
+          <div class="panel panel-side reveal" id="eligSummaryCard">
+            <h3>How your result is calculated</h3>
+            <p class="panel-sub">ScholarBridge checks every scholarship against your state, level, category/caste, annual family income, marks, age, gender, and disability rules.</p>
+
+            <div class="legend-list">
+              <div class="legend-item">
+                <span class="status-pill pill-eligible">Eligible</span>
+                <span>Matches all listed guiding criteria. Open the official link to apply.</span>
+              </div>
+              <div class="legend-item">
+                <span class="status-pill pill-not-eligible">Not Eligible</span>
+                <span>One or more criteria did not match — we show the exact reason.</span>
+              </div>
+              <div class="legend-item">
+                <span class="status-pill pill-error">Error</span>
+                <span>Missing or invalid input, or a connection issue — fix highlighted fields and retry.</span>
+              </div>
+            </div>
+
+            <div class="quick-tips">
+              <h4>Quick tips for accurate results</h4>
+              <ul>
+                <li>Enter annual household income in rupees (e.g. <code>200000</code> for ₹2 lakh).</li>
+                <li>Enter your latest board/semester percentage (e.g. <code>78</code>).</li>
+                <li>Sign in once so your profile loads automatically every time you visit.</li>
+              </ul>
+            </div>
+
+            <button class="btn btn-outline glow-hover pop-click" id="browseListings" type="button">Browse all 51 scholarships →</button>
+          </div>
+        </div>
+
+        <!-- Eligibility Results Area -->
+        <div id="eligibilityResult" class="elig-results" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Full Scholarship Explorer -->
+    <section id="explore" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="smallcap">Scholarship explorer</div>
+            <h2>Explore all opportunities</h2>
+            <p id="recordCount">Loading scholarships...</p>
+          </div>
+          <div class="head-buttons">
+            <button class="btn btn-outline glow-hover pop-click" id="savedOnlyToggle" type="button">☆ Saved only (<span id="savedCount">0</span>)</button>
+            <button class="btn btn-outline glow-hover pop-click" id="compareOpen" type="button">Compare selected (<span id="compareCount">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="toolbar reveal">
+          <input class="field searchfield" id="query" type="text" placeholder="Search by name, provider, or keyword...">
+          <select class="field" id="typeFilter" aria-label="Filter by scheme type">
+            <option value="">All scheme types</option>
+            <option>Central</option>
+            <option>State</option>
+            <option>Private</option>
+          </select>
+          <select class="field" id="levelFilter" aria-label="Filter by study level">
+            <option value="">All study levels</option>
+            <option>School</option>
+            <option>Undergraduate</option>
+            <option>Postgraduate</option>
+            <option>Research</option>
+            <option>Multiple levels</option>
+          </select>
+          <select class="field" id="stateFilter" aria-label="Filter by state">
+            <option value="">All states</option>
+            <option>National</option>
+            <option>Karnataka</option>
+            <option>Maharashtra</option>
+            <option>Tamil Nadu</option>
+          </select>
+          <select class="field" id="eligFilter" aria-label="Filter by eligibility status">
+            <option value="">All statuses</option>
+            <option value="eligible">Eligible only</option>
+            <option value="not_eligible">Not eligible only</option>
+          </select>
+          <button class="btn btn-outline pop-click" id="resetFiltersBtn" type="button">Reset</button>
+        </div>
+
+        <div class="tablewrap reveal">
+          <table>
+            <thead>
+              <tr>
+                <th>Scholarship / Scheme</th>
+                <th>Provider</th>
+                <th>Level &amp; Region</th>
+                <th>Eligibility</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="scholarshipRows"></tbody>
+          </table>
+        </div>
+
+        <p class="footnote">Current benefit amounts, dates, and final rules must always be confirmed on the official website linked beside each scheme.</p>
+      </div>
+    </section>
+
+    <!-- Dedicated Student Profile & Application Tracker Section -->
+    <section id="profile" class="section section-alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="smallcap">Student account</div>
+            <h2>Your saved profile &amp; tracker</h2>
+            <p>Save your personal academic profile once (age, caste, income, marks, state, level) and track every scholarship you plan to apply for.</p>
+          </div>
+        </div>
+
+        <div id="profileSectionBody" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- Guidance Section -->
+    <section id="guidance" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="smallcap">Student guidance</div>
+            <h2>From shortlist to submission</h2>
+            <p>Follow these steps on each official portal when applying for your matched scholarships.</p>
+          </div>
+        </div>
+
+        <div class="steps reveal">
+          <article class="step glow-card">
+            <div class="step-num">01</div>
+            <b>Review your match &amp; rules</b>
+            <p>Check the “Why” breakdown in ScholarBridge, then open the official notice to confirm current cycle cutoffs and closing dates.</p>
+          </article>
+          <article class="step glow-card">
+            <div class="step-num">02</div>
+            <b>Prepare your official application</b>
+            <p>Keep your academic, income, caste, and admission details handy to enter directly on the official government or foundation website.</p>
+          </article>
+          <article class="step glow-card">
+            <div class="step-num">03</div>
+            <b>Submit &amp; track progress</b>
+            <p>Submit on the official portal, save your acknowledgement number, and update your status in the ScholarBridge Application Tracker.</p>
+          </article>
+        </div>
+
+        <div class="panel checklist-panel glow-card reveal">
+          <div class="checklist-head">
+            <div>
+              <h3>Application readiness checklist</h3>
+              <p class="panel-sub">Saved automatically on this device.</p>
+            </div>
+            <button class="btn btn-outline btn-sm glow-hover pop-click" id="speakBtn" type="button">▶ Listen to checklist</button>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="checklistBar"></div>
+          </div>
+          <p class="checklist-count" id="checklistCount">0 of 4 completed</p>
+          <div class="checklist" id="checklist">
+            <label><input type="checkbox" data-ck="notice"> <span>I opened the official portal and checked the latest eligibility notice.</span></label>
+            <label><input type="checkbox" data-ck="details"> <span>My profile details (age, caste/category, income, marks) are accurate and up to date.</span></label>
+            <label><input type="checkbox" data-ck="links"> <span>I saved my target scholarships and noted their official application links.</span></label>
+            <label><input type="checkbox" data-ck="dates"> <span>I noted the submission deadline and renewal schedule on my calendar.</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt faq">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="smallcap">Help centre</div>
+            <h2>Frequently asked questions</h2>
+          </div>
+        </div>
+        <div class="faq-list reveal">
+          <details class="glow-hover">
+            <summary>How does ScholarBridge decide if I am Eligible or Not Eligible?</summary>
+            <p>When you submit your details, our backend checks all 51 scholarships against guiding rules for state/domicile, study level, category/caste, annual family income, marks percentage, age, gender, and disability status. You see the exact count and the reason every rule passed or failed.</p>
+          </details>
+          <details class="glow-hover">
+            <summary>Does an “Eligible” badge guarantee I will receive the scholarship?</summary>
+            <p>No. ScholarBridge provides a structured discovery and guidance check based on typical published criteria. Final approval is always made by the official scholarship department, university, or foundation after you apply on their website.</p>
+          </details>
+          <details class="glow-hover">
+            <summary>Are my profile details saved permanently?</summary>
+            <p>Yes! Once you create an account and sign in, your profile details (name, age, caste/category, annual family income, marks, state, district, study level, course, gender, and disability status), saved scholarships, and tracked applications are stored in your ScholarBridge backend database.</p>
+          </details>
+          <details class="glow-hover">
+            <summary>Where do I submit my scholarship application?</summary>
+            <p>Directly on the official scheme portal linked beside each scholarship (for example, National Scholarship Portal, Karnataka SSP, MahaDBT, Tamil Nadu Scholarship Portal, AICTE, UGC, or the official foundation site). ScholarBridge does not collect or verify documents.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section id="privacy" class="section">
+      <div class="wrap">
+        <div class="panel privacy-card reveal">
+          <div class="smallcap">Privacy &amp; safety</div>
+          <h3>Safe, focused scholarship discovery</h3>
+          <p>ScholarBridge stores only the profile details you choose to save (such as state, study level, age, category/caste, annual family income, and marks) along with your saved and tracked scholarship list inside your password-protected account. Please never enter Aadhaar numbers, bank account numbers, or sensitive identity documents anywhere on this portal.</p>
+          <p>All applications are submitted solely through the official government, institution, or foundation websites linked from each scholarship listing.</p>
+          <a class="btn btn-primary glow-btn pop-click" href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer">Open National Scholarship Portal ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footerinner">
+      <div>
+        <div class="brand brand-light">
+          <span class="mark mark-light" aria-hidden="true">S</span>
+          <span>ScholarBridge</span>
+        </div>
+        <p>A student-first full-stack guide to discovering scholarships, understanding eligibility clearly, and applying confidently on official portals.</p>
+      </div>
+      <div>
+        <b>Quick links</b>
+        <p>
+          <a href="#checker">Eligibility checker</a><br>
+          <a href="#explore">All scholarships</a><br>
+          <a href="#profile">My profile &amp; tracker</a><br>
+          <a href="#guidance">Application guidance</a>
+        </p>
+      </div>
+      <div>
+        <b>Official portals</b>
+        <p>
+          <a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer">National Scholarship Portal ↗</a><br>
+          <a href="https://ssp.postmatric.karnataka.gov.in/" target="_blank" rel="noopener noreferrer">Karnataka SSP ↗</a><br>
+          <a href="https://mahadbt.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer">MahaDBT Portal ↗</a><br>
+          <a href="https://scholarship.tn.gov.in/" target="_blank" rel="noopener noreferrer">Tamil Nadu Scholarships ↗</a>
+        </p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© ScholarBridge · Built for students across India</span>
+      <span>Always verify final deadlines &amp; amounts on the official portal.</span>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="dialog" id="dialogBox">
+      <button class="close pop-click" id="closeModal" type="button" aria-label="Close modal">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
