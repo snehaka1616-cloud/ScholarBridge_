@@ -1290,6 +1290,124 @@ tbody tr:last-child td { border-bottom: 0; }
   font-size: 12.5px;
 }
 
+.deadline-banner {
+  background: linear-gradient(90deg, #fff6df 0%, #ffe8e5 100%);
+  border-bottom: 1.5px solid #e6b87d;
+  color: #5c2a0f;
+  padding: 10px 22px;
+  font-size: 13.5px;
+  box-shadow: 0 6px 18px rgba(180, 35, 24, 0.08);
+  animation: slideUp 0.35s ease;
+}
+.deadline-banner[hidden] { display: none; }
+.deadline-banner-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.deadline-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.deadline-banner a {
+  color: var(--danger);
+  font-weight: 800;
+  text-decoration: underline;
+}
+.deadline-banner-close {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid #dfbfa0;
+  border-radius: 999px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  color: #5c2a0f;
+}
+.deadline-banner-close:hover { background: #fff; }
+
+.deadline-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px dashed #dde5ea;
+}
+.deadline-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #465866;
+}
+.app-deadline-input {
+  padding: 5px 8px;
+  border: 1px solid #c5d1d9;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+.app-deadline-input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(42, 126, 160, 0.16);
+}
+.deadline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.deadline-pill.normal {
+  background: var(--eligible-bg);
+  color: var(--eligible);
+  border: 1px solid var(--eligible-border);
+}
+.deadline-pill.soon {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid #f0cc75;
+}
+.deadline-pill.urgent {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+  animation: pulseDot 2.4s infinite ease-in-out;
+}
+.deadline-pill.passed {
+  background: #edf1f4;
+  color: #61717e;
+  border: 1px solid #cfd7dd;
+}
+.cal-link {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: #eef5f8;
+  color: var(--blue);
+  text-decoration: none;
+  border: 1px solid #c7dce6;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.cal-link:hover {
+  background: #dff0f6;
+  transform: translateY(-1px);
+}
+
 .guest-profile-card {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;

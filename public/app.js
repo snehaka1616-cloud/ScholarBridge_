@@ -52,7 +52,8 @@ const state = {
   eligibilityOutcome: null,
   eligibilityMap: new Map(), // id -> evaluation object
   resultTab: 'all', // 'all' | 'eligible' | 'not_eligible'
-  resultSearch: ''
+  resultSearch: '',
+  deadlineBannerDismissed: false
 };
 
 // -------------------- Utilities --------------------
@@ -646,6 +647,78 @@ async function trackScheme(id) {
   }
 }
 
+function getDeadlineInfo(dateStr) {
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const target = new Date(y, m - 1, d);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const daysLeft = Math.round((target - today) / 86400000);
+
+  if (daysLeft < 0) {
+    const ago = Math.abs(daysLeft);
+    return { daysLeft, level: 'passed', label: `Passed ${ago} day${ago === 1 ? '' : 's'} ago` };
+  }
+  if (daysLeft === 0) return { daysLeft, level: 'urgent', label: 'Due today!' };
+  if (daysLeft === 1) return { daysLeft, level: 'urgent', label: '1 day left!' };
+  if (daysLeft <= 3) return { daysLeft, level: 'urgent', label: `${daysLeft} days left` };
+  if (daysLeft <= 7) return { daysLeft, level: 'soon', label: `${daysLeft} days left` };
+  return { daysLeft, level: 'normal', label: `Due in ${daysLeft} days` };
+}
+
+function buildGoogleCalendarUrl(scheme, dateStr) {
+  if (!scheme || !dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '#';
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const pad = (n) => String(n).padStart(2, '0');
+  const start = `${y}${pad(m)}${pad(d)}`;
+  const nextDay = new Date(Date.UTC(y, m - 1, d + 1));
+  const end = `${nextDay.getUTCFullYear()}${pad(nextDay.getUTCMonth() + 1)}${pad(nextDay.getUTCDate())}`;
+  const title = `Scholarship Deadline: ${scheme.name}`;
+  const details = `Official portal: ${scheme.url}\nReminder saved from ScholarBridge (confirm latest official time on the portal before submitting).`;
+  return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${start}/${end}&details=${encodeURIComponent(details)}`;
+}
+
+function renderDeadlineBanner() {
+  const banner = document.getElementById('deadlineAlertBanner');
+  if (!banner) return;
+  if (!state.user || state.deadlineBannerDismissed) {
+    banner.hidden = true;
+    banner.innerHTML = '';
+    return;
+  }
+
+  const upcoming = state.applications
+    .filter((a) => a.deadline && a.status !== 'Awarded' && a.status !== 'Not proceeding')
+    .map((a) => ({ app: a, info: getDeadlineInfo(a.deadline), scheme: state.scholarships.find((x) => x.id === a.id) }))
+    .filter((x) => x.info && x.info.daysLeft >= 0 && x.info.daysLeft <= 7)
+    .sort((a, b) => a.info.daysLeft - b.info.daysLeft);
+
+  if (!upcoming.length) {
+    banner.hidden = true;
+    banner.innerHTML = '';
+    return;
+  }
+
+  const first = upcoming[0];
+  const name = first.scheme ? first.scheme.name : `Scholarship #${first.app.id}`;
+  const moreText = upcoming.length > 1 ? ` (+${upcoming.length - 1} more within 7 days)` : '';
+
+  banner.innerHTML = `
+    <div class="deadline-banner-inner">
+      <span><strong>⏰ Deadline reminder:</strong> ${esc(name)} — <strong>${esc(first.info.label)}</strong>${esc(moreText)}</span>
+      <div class="deadline-banner-actions">
+        <a href="#profile">View tracker →</a>
+        <button class="deadline-banner-close" id="dismissDeadlineBanner" type="button" aria-label="Dismiss reminder">×</button>
+      </div>
+    </div>
+  `;
+  banner.hidden = false;
+  document.getElementById('dismissDeadlineBanner').onclick = () => {
+    state.deadlineBannerDismissed = true;
+    banner.hidden = true;
+  };
+}
+
 async function updateApplicationStatus(id, status) {
   try {
     await api(`/api/applications/${encodeURIComponent(id)}`, {
@@ -654,6 +727,20 @@ async function updateApplicationStatus(id, status) {
     });
     await loadAccount();
     toast(`Status updated to "${status}".`, 'success');
+  } catch (err) {
+    toast(err.message, 'error');
+  }
+}
+
+async function updateApplicationDeadline(id, deadline) {
+  try {
+    await api(`/api/applications/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ deadline })
+    });
+    state.deadlineBannerDismissed = false;
+    await loadAccount();
+    toast(deadline ? 'Deadline reminder saved!' : 'Deadline cleared.', 'success');
   } catch (err) {
     toast(err.message, 'error');
   }
@@ -1045,11 +1132,13 @@ function renderProfileSection() {
 
       <div class="panel">
         <h3>Tracked Applications (${state.applications.length})</h3>
-        <p class="panel-sub">Keep track of every scholarship you plan to apply for.</p>
+        <p class="panel-sub">Set each official closing date to get countdown alerts and one-click Google Calendar reminders.</p>
         ${state.applications.length ? `
           <ul class="tracker-list">
             ${state.applications.map((a) => {
               const s = state.scholarships.find((x) => x.id === a.id);
+              const dInfo = getDeadlineInfo(a.deadline);
+              const calUrl = s && a.deadline ? buildGoogleCalendarUrl(s, a.deadline) : '';
               return `
                 <li class="tracker-item">
                   <div class="tracker-top">
@@ -1061,6 +1150,14 @@ function renderProfileSection() {
                       ${APP_STATUS_OPTIONS.map((opt) => `<option ${a.status === opt ? 'selected' : ''}>${esc(opt)}</option>`).join('')}
                     </select>
                     <button class="btn btn-danger-outline btn-sm pop-click remove-app-btn" data-id="${a.id}" type="button">Remove</button>
+                  </div>
+                  <div class="deadline-row">
+                    <label class="deadline-label">
+                      <span>Deadline:</span>
+                      <input type="date" class="app-deadline-input" data-id="${a.id}" value="${esc(a.deadline || '')}" aria-label="Scholarship deadline date">
+                    </label>
+                    ${dInfo ? `<span class="deadline-pill ${dInfo.level}">${esc(dInfo.label)}</span>` : ''}
+                    ${calUrl ? `<a class="cal-link pop-click" href="${esc(calUrl)}" target="_blank" rel="noopener noreferrer">📅 Add to Calendar</a>` : ''}
                   </div>
                 </li>
               `;
@@ -1102,6 +1199,7 @@ function renderProfileSection() {
     document.getElementById('savedOnlyToggle').classList.remove('active-toggle');
     saveJson(STORAGE_KEYS.session, null);
     updateProfileSyncBadge();
+    renderDeadlineBanner();
     renderProfileSection();
     renderTable();
     if (state.eligibilityOutcome) renderEligibilityResults();
@@ -1141,6 +1239,9 @@ function renderProfileSection() {
   container.querySelectorAll('.app-status-select').forEach((sel) => {
     sel.onchange = () => updateApplicationStatus(Number(sel.dataset.id), sel.value);
   });
+  container.querySelectorAll('.app-deadline-input').forEach((inp) => {
+    inp.onchange = () => updateApplicationDeadline(Number(inp.dataset.id), inp.value);
+  });
   container.querySelectorAll('.remove-app-btn').forEach((btn) => {
     btn.onclick = () => removeApplication(Number(btn.dataset.id));
   });
@@ -1170,6 +1271,7 @@ async function loadAccount() {
 
     prefillEligibilityForm(data.profile);
     updateProfileSyncBadge();
+    renderDeadlineBanner();
     renderProfileSection();
     renderTable();
     return data;

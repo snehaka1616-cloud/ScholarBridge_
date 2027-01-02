@@ -73,6 +73,7 @@ CREATE TABLE IF NOT EXISTS applications (
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   scheme_id INTEGER NOT NULL,
   status TEXT NOT NULL DEFAULT 'Interested',
+  deadline TEXT DEFAULT '',
   created_at TEXT NOT NULL,
   UNIQUE (user_id, scheme_id)
 );
@@ -95,6 +96,25 @@ function ensureProfileColumns() {
   }
 }
 ensureProfileColumns();
+
+function ensureApplicationColumns() {
+  const cols = new Set(db.prepare('PRAGMA table_info(applications)').all().map((c) => c.name));
+  if (!cols.has('deadline')) {
+    db.exec("ALTER TABLE applications ADD COLUMN deadline TEXT DEFAULT ''");
+  }
+}
+ensureApplicationColumns();
+
+function normalizeDeadline(raw) {
+  if (raw === undefined || raw === null) return '';
+  const s = String(raw).trim();
+  if (!s) return '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const [y, m, d] = s.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  return s;
+}
 
 // Remove legacy document verification table if it exists from v1
 try {
@@ -432,7 +452,7 @@ app.get('/api/me', auth, (req, res) => {
     .all(req.user.id)
     .map((x) => x.scheme_id);
   const applications = db.prepare(
-    'SELECT scheme_id AS id, status, created_at AS createdAt FROM applications WHERE user_id = ? ORDER BY id DESC'
+    "SELECT scheme_id AS id, status, COALESCE(deadline, '') AS deadline, created_at AS createdAt FROM applications WHERE user_id = ? ORDER BY CASE WHEN COALESCE(deadline, '') = '' THEN 1 ELSE 0 END, deadline ASC, id DESC"
   ).all(req.user.id);
   res.json({
     user: publicUser(req.user),
@@ -494,27 +514,53 @@ app.post('/api/applications', auth, (req, res) => {
     return res.status(400).json({ error: 'Invalid scholarship ID.' });
   }
   const status = req.body.status && VALID_APP_STATUSES.has(req.body.status) ? req.body.status : 'Interested';
+  const deadline = normalizeDeadline(req.body.deadline);
+  if (deadline === null) {
+    return res.status(400).json({ error: 'Invalid deadline date. Use YYYY-MM-DD format.' });
+  }
   db.prepare(`
-    INSERT INTO applications (user_id, scheme_id, status, created_at)
-    VALUES (?, ?, ?, ?)
-    ON CONFLICT(user_id, scheme_id) DO UPDATE SET status = excluded.status
-  `).run(req.user.id, id, status, iso());
-  return res.json({ ok: true, id, status });
+    INSERT INTO applications (user_id, scheme_id, status, deadline, created_at)
+    VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT(user_id, scheme_id) DO UPDATE SET
+      status = excluded.status,
+      deadline = CASE WHEN ? != '' THEN excluded.deadline ELSE applications.deadline END
+  `).run(req.user.id, id, status, deadline, iso(), deadline);
+  const row = db.prepare(
+    "SELECT scheme_id AS id, status, COALESCE(deadline, '') AS deadline FROM applications WHERE user_id = ? AND scheme_id = ?"
+  ).get(req.user.id, id);
+  return res.json({ ok: true, id: row.id, status: row.status, deadline: row.deadline });
 });
 
 app.patch('/api/applications/:id', auth, (req, res) => {
   const schemeId = Number(req.params.id);
-  const status = String(req.body.status || '').trim();
   if (!VALID_SCHEME_IDS.has(schemeId)) {
     return res.status(400).json({ error: 'Invalid scholarship ID.' });
   }
-  if (!VALID_APP_STATUSES.has(status)) {
-    return res.status(400).json({ error: 'Invalid application status.' });
+  const existing = db.prepare(
+    "SELECT status, COALESCE(deadline, '') AS deadline FROM applications WHERE user_id = ? AND scheme_id = ?"
+  ).get(req.user.id, schemeId);
+  if (!existing) return res.status(404).json({ error: 'Tracked application not found.' });
+
+  let status = existing.status;
+  if (req.body.status !== undefined) {
+    status = String(req.body.status || '').trim();
+    if (!VALID_APP_STATUSES.has(status)) {
+      return res.status(400).json({ error: 'Invalid application status.' });
+    }
   }
-  const r = db.prepare('UPDATE applications SET status = ? WHERE user_id = ? AND scheme_id = ?')
-    .run(status, req.user.id, schemeId);
-  if (!r.changes) return res.status(404).json({ error: 'Tracked application not found.' });
-  return res.json({ ok: true, id: schemeId, status });
+
+  let deadline = existing.deadline;
+  if (req.body.deadline !== undefined) {
+    const parsed = normalizeDeadline(req.body.deadline);
+    if (parsed === null) {
+      return res.status(400).json({ error: 'Invalid deadline date. Use YYYY-MM-DD format.' });
+    }
+    deadline = parsed;
+  }
+
+  db.prepare('UPDATE applications SET status = ?, deadline = ? WHERE user_id = ? AND scheme_id = ?')
+    .run(status, deadline, req.user.id, schemeId);
+  return res.json({ ok: true, id: schemeId, status, deadline });
 });
 
 app.delete('/api/applications/:id', auth, (req, res) => {
