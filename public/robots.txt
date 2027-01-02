@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://scholarbridge-mdef.onrender.com/sitemap.xml
