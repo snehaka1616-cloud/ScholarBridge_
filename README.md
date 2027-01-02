@@ -1,5 +1,7 @@
 # ScholarBridge v2 — Full-Stack Scholarship Portal
 
+**Live Website:** [https://scholarbridge-mdef.onrender.com](https://scholarbridge-mdef.onrender.com)
+
 ScholarBridge is a complete full-stack web application (Node.js + Express + SQLite + modern animated HTML/CSS/JS frontend) that helps students across India:
 
 - **Discover 51 scholarships** with every official apply link preserved verbatim and opening cleanly in a new tab.
@@ -21,9 +23,12 @@ scholarbridge-fullstack/
 │   ├── scholarships.js     # 51 scholarships, exact official URLs, rules & apply guides
 │   └── eligibility.js      # Validation & rule evaluation engine
 ├── public/
-│   ├── index.html          # Semantic HTML interface
+│   ├── index.html          # Semantic HTML interface + SEO metadata
 │   ├── styles.css          # Refined styling + glow/pop/hover animations
-│   └── app.js              # Interactive frontend logic & API integration
+│   ├── app.js              # Interactive frontend logic & API integration
+│   ├── robots.txt          # Search engine crawl rules
+│   ├── sitemap.xml         # Sitemap for Google Search Console
+│   └── google76b75e9e76e2dd41.html # Google Search Console verification file
 ├── data/                   # SQLite database (auto-created at runtime)
 ├── Dockerfile              # Container deployment config
 ├── render.yaml             # One-click Render deployment blueprint
